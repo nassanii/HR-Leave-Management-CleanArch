@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!-- Source for docs/architecture.png. Re-render with:
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --hide-scrollbars \
+    --force-device-scale-factor=2 --window-size=1200,780 \
+    --screenshot=docs/architecture.png docs/architecture.html
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 1200px; height: 780px; background: #ffffff;
+    font-family: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1f2937; position: relative; overflow: hidden;
+  }
+  .box {
+    position: absolute; border-radius: 14px; padding: 16px 20px;
+    border: 2px solid; display: flex; flex-direction: column; gap: 10px;
+  }
+  .tag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; opacity: .75; }
+  .title { font-size: 20px; font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; font-weight: 500; padding: 5px 11px; border-radius: 999px;
+    background: #ffffffcc; border: 1px solid; white-space: nowrap;
+  }
+  .ui    { background: #eff6ff; border-color: #3b82f6; } .ui .chip    { border-color: #bfdbfe; } .ui .tag    { color: #1d4ed8; }
+  .api   { background: #ecfdf5; border-color: #10b981; } .api .chip   { border-color: #a7f3d0; } .api .tag   { color: #047857; }
+  .app   { background: #f5f3ff; border-color: #7c3aed; } .app .chip   { border-color: #ddd6fe; } .app .tag   { color: #6d28d9; }
+  .dom   { background: #ede9fe; border-color: #5b21b6; } .dom .chip   { border-color: #c4b5fd; } .dom .tag   { color: #5b21b6; }
+  .infra { background: #fffbeb; border-color: #f59e0b; } .infra > .tag { color: #b45309; }
+  .sub {
+    background: #fff; border: 1.5px solid #fcd34d; border-radius: 10px; padding: 10px 14px;
+  }
+  .sub b { display: block; font-size: 15px; margin-bottom: 3px; }
+  .sub span { font-size: 13px; color: #6b7280; }
+  .core-frame {
+    position: absolute; left: 40px; top: 360px; width: 600px; height: 350px;
+    border: 2px dashed #a78bfa; border-radius: 20px;
+  }
+  .core-label {
+    position: absolute; left: 60px; top: 349px; background: #fff; padding: 0 8px;
+    font-size: 12px; font-weight: 700; color: #7c3aed; letter-spacing: .08em;
+  }
+  .label {
+    position: absolute; font-size: 13px; font-weight: 600; color: #4b5563;
+    background: #fff; padding: 2px 6px;
+  }
+  .legend {
+    position: absolute; left: 40px; top: 735px; font-size: 13px; color: #6b7280;
+    display: flex; gap: 28px; align-items: center;
+  }
+  svg.arrows { position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none; }
+  .label { z-index: 6; }
+</style>
+</head>
+<body>
+
+
+<!-- UI -->
+<div class="box ui" style="left:60px; top:40px; width:560px; height:96px;">
+  <div class="tag">Presentation</div>
+  <div class="title">React UI</div>
+  <div class="chips" style="position:absolute; right:20px; top:20px; width:300px; justify-content:flex-end;">
+    <span class="chip">React 19</span><span class="chip">Vite</span><span class="chip">Tailwind</span><span class="chip">Axios</span>
+  </div>
+</div>
+<div class="label" style="left:352px; top:155px;">HTTP + JWT</div>
+
+<!-- API -->
+<div class="box api" style="left:60px; top:200px; width:560px; height:118px;">
+  <div class="tag">API</div>
+  <div class="title">ASP.NET Core Web API</div>
+  <div class="chips">
+    <span class="chip">Controllers</span><span class="chip">Exception middleware</span>
+    <span class="chip">JWT auth</span><span class="chip">Swagger</span>
+  </div>
+</div>
+<div class="label" style="left:352px; top:338px;">MediatR</div>
+
+<!-- Core frame -->
+<div class="core-frame"></div>
+<div class="core-label">CORE</div>
+
+<!-- Application -->
+<div class="box app" style="left:60px; top:388px; width:560px; height:152px;">
+  <div class="tag">Application</div>
+  <div class="title">Use cases (CQRS)</div>
+  <div class="chips">
+    <span class="chip">Commands &amp; Queries</span><span class="chip">DTOs</span>
+    <span class="chip">AutoMapper</span><span class="chip">FluentValidation</span>
+    <span class="chip">Contracts (interfaces)</span><span class="chip">Exceptions</span>
+  </div>
+</div>
+
+<!-- Domain -->
+<div class="box dom" style="left:60px; top:578px; width:560px; height:112px;">
+  <div class="tag">Domain</div>
+  <div class="title">Entities</div>
+  <div class="chips">
+    <span class="chip">Employee</span><span class="chip">LeaveType</span>
+    <span class="chip">LeaveAllocation</span><span class="chip">LeaveRequest</span>
+  </div>
+</div>
+
+<!-- Infrastructure -->
+<div class="box infra" style="left:740px; top:200px; width:420px; height:348px; gap:12px;">
+  <div class="tag">Infrastructure</div>
+  <div class="title">External concerns</div>
+  <div class="sub"><b>Persistence</b><span>EF Core · Repositories · Migrations</span></div>
+  <div class="sub"><b>Identity</b><span>ASP.NET Identity · JWT tokens · Roles</span></div>
+  <div class="sub"><b>Email</b><span>SendGrid email sender</span></div>
+  <div style="display:flex; gap:8px; margin-top:2px;">
+    <span class="chip" style="border-color:#fcd34d;">PostgreSQL</span>
+    <span class="chip" style="border-color:#fcd34d;">SendGrid API</span>
+  </div>
+</div>
+<div class="label" style="left:648px; top:422px; width:86px; text-align:center; line-height:1.2; font-size:12px; background:transparent;">implements<br>contracts</div>
+<div class="label" style="left:634px; top:224px; font-size:12px; color:#6b7280;">registers (DI)</div>
+
+<!-- Legend -->
+<div class="legend">
+  <span style="display:flex;align-items:center;gap:8px;"><svg width="40" height="12"><line x1="0" y1="6" x2="38" y2="6" stroke="#4b5563" stroke-width="2.5"/><path d="M28,0 L40,6 L28,12 z" fill="#4b5563"/></svg>depends on</span>
+  <span style="display:flex;align-items:center;gap:8px;"><svg width="40" height="12"><line x1="0" y1="6" x2="38" y2="6" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5"/><path d="M28,0 L40,6 L28,12 z" fill="#4b5563"/></svg>wires up at startup</span>
+  <span>Dependencies point inward: Core has no references to API, UI, or Infrastructure.</span>
+</div>
+
+<svg class="arrows" width="1200" height="780">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+  <!-- UI -> API -->
+  <line x1="340" y1="136" x2="340" y2="198" stroke="#4b5563" stroke-width="2.5" marker-end="url(#a)"/>
+  <!-- API -> Application -->
+  <line x1="340" y1="318" x2="340" y2="384" stroke="#4b5563" stroke-width="2.5" marker-end="url(#a)"/>
+  <!-- Application -> Domain -->
+  <line x1="340" y1="540" x2="340" y2="574" stroke="#4b5563" stroke-width="2.5" marker-end="url(#a)"/>
+  <!-- Infrastructure -> Application (implements contracts) -->
+  <line x1="738" y1="465" x2="622" y2="465" stroke="#4b5563" stroke-width="2.5" marker-end="url(#a)"/>
+  <!-- API -> Infrastructure (DI registration) -->
+  <line x1="620" y1="258" x2="736" y2="258" stroke="#9ca3af" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+</svg>
+</body>
+</html>
