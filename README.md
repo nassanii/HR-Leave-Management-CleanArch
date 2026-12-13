@@ -112,11 +112,11 @@ Both the application data and the identity data use the same connection string. 
 ```bash
 cd src
 
-dotnet ef database update \
+dotnet ef database update --context HRDbContext \
   --project Infustucure/HRLeaveManagmentPersistence \
   --startup-project API/HRLeaveManagment.API
 
-dotnet ef database update \
+dotnet ef database update --context LeaveManagementIdentityDbContext \
   --project Infustucure/HRLeaveManagment.Identity \
   --startup-project API/HRLeaveManagment.API
 ```
